@@ -1,0 +1,109 @@
+---
+---
+
+<section id="how-it-works" class="py-24 px-6 border-t border-[var(--color-border)]">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">How It Works</h2>
+      <p class="text-[var(--color-text-dim)] text-lg">Task results are saved, scored, and used to improve future runs.</p>
+    </div>
+
+    <div class="space-y-16">
+      <!-- 1. Self-improving -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[var(--color-accent-dim)] text-[var(--color-accent)] flex items-center justify-center text-sm font-bold">1</span>
+          Episode memory + rule learning
+        </h3>
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-terminal)] p-5 font-mono text-sm">
+          <div class="text-[var(--color-text-dim)] mb-3">Past Experience <span class="text-[var(--color-text-dim)]">(auto-injected into context)</span></div>
+          <div class="space-y-1">
+            <div><span class="text-[var(--color-accent)]">✅</span> Fixed lint with ruff check <span class="text-[var(--color-text-dim)]">(utility: +1)</span></div>
+            <div><span class="text-red-400">⚠️</span> web_fetch on namu.wiki → 403 <span class="text-[var(--color-text-dim)]">(utility: -1)</span></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[var(--color-border)] text-[var(--color-text-dim)]">
+            Learned Rules<br/>
+            <span class="text-[var(--color-accent)]">verify_before_edit:</span> re-read file before editing to avoid stale content
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Earns trust -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[var(--color-accent-dim)] text-[var(--color-accent)] flex items-center justify-center text-sm font-bold">2</span>
+          Adaptive autonomy
+        </h3>
+        <p class="text-[var(--color-text-dim)] leading-relaxed">
+          Approve the same action multiple times and RUNE promotes it to auto-execute.
+          Revert once and it demotes back. High-risk commands stay manual no matter what.
+        </p>
+        <div class="grid grid-cols-3 gap-3 mt-4 text-center text-sm">
+          <div class="p-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+            <div class="text-[var(--color-text-dim)] mb-1">SUGGEST</div>
+            <div class="text-xs text-[var(--color-text-dim)]">Ask before acting</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+            <div class="text-[var(--color-blue)] mb-1">INFORM</div>
+            <div class="text-xs text-[var(--color-text-dim)]">Notify then execute</div>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+            <div class="text-[var(--color-accent)] mb-1">AUTO</div>
+            <div class="text-xs text-[var(--color-text-dim)]">Execute silently</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Evidence gate -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[var(--color-accent-dim)] text-[var(--color-accent)] flex items-center justify-center text-sm font-bold">3</span>
+          Evidence-based completion
+        </h3>
+        <p class="text-[var(--color-text-dim)] leading-relaxed mb-4">
+          An 18-point Evidence Gate checks the agent actually read files, wrote changes, and ran tests.
+          A Quality Gate catches hollow answers. If evidence is missing, the task keeps going.
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
+          {["File read evidence", "Write verification", "Code execution", "Test results", "Web grounding", "No hard failures"].map((r) => (
+            <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--color-bg-card)] border border-[var(--color-border)]">
+              <span class="text-[var(--color-accent)]">✓</span>
+              <span class="text-[var(--color-text-dim)]">{r}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4. Context rehydration -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[var(--color-accent-dim)] text-[var(--color-accent)] flex items-center justify-center text-sm font-bold">4</span>
+          Context rehydration
+        </h3>
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-terminal)] p-5 font-mono text-sm space-y-1.5 text-[var(--color-text-dim)]">
+          <div>Step 1-15: web_search → web_fetch × 3 <span class="text-[var(--color-blue)]">(research phase)</span></div>
+          <div>Step 15: Token budget 80% → old messages compacted</div>
+          <div>Step 16: file_write → <span class="text-[var(--color-accent)]">phase transition detected</span></div>
+          <div class="text-[var(--color-accent)]">→ auto-recall: research findings injected back</div>
+        </div>
+      </div>
+
+      <!-- 5. Memory -->
+      <div>
+        <h3 class="text-xl font-semibold mb-4 flex items-center gap-3">
+          <span class="w-8 h-8 rounded-lg bg-[var(--color-accent-dim)] text-[var(--color-accent)] flex items-center justify-center text-sm font-bold">5</span>
+          File-based memory
+        </h3>
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-terminal)] p-5 font-mono text-sm text-[var(--color-text-dim)]">
+          <div>~/.rune/memory/</div>
+          <div>├── MEMORY.md <span class="text-[var(--color-accent)]"># your knowledge — edit freely</span></div>
+          <div>├── learned.md <span class="text-[var(--color-accent)]"># auto-extracted facts + rules</span></div>
+          <div>├── daily/</div>
+          <div>│   └── 2026-04-08.md <span class="text-[var(--color-accent)]"># what happened today</span></div>
+          <div>└── compacted/ <span class="text-[var(--color-accent)]"># auto-saved context before rollover</span></div>
+        </div>
+        <p class="text-[var(--color-text-dim)] mt-3 text-sm">Open in any editor. Delete a line to make it forget. Version control it with git.</p>
+      </div>
+    </div>
+  </div>
+</section>

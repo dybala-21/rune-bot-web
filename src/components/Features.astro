@@ -1,0 +1,60 @@
+---
+const features = [
+  {
+    icon: "🧠",
+    title: "Self-Improving",
+    description: "Every task is scored +1 or -1. When the same error shows up twice, a prevention rule is generated and injected into future prompts. Rules below a confidence threshold get removed automatically.",
+    accent: "var(--color-accent)",
+  },
+  {
+    icon: "🔍",
+    title: "Evidence Gate",
+    description: "Before marking a task complete, 18 checks verify the agent actually did the work — file reads, writes, test execution, output length. If evidence is missing, the loop continues.",
+    accent: "var(--color-blue)",
+  },
+  {
+    icon: "📁",
+    title: "Editable Memory",
+    description: "Memory is stored as markdown files. Session notes promote to daily summaries, then to durable facts. You can open them in any editor — delete a line and the agent forgets it.",
+    accent: "var(--color-purple)",
+  },
+  {
+    icon: "🔒",
+    title: "Guardian",
+    description: "40+ risk patterns checked before every tool call. Commands like sudo and rm -rf always require approval. Repeatedly approved actions get promoted to auto-execute.",
+    accent: "#f59e0b",
+  },
+  {
+    icon: "🌐",
+    title: "Any LLM Provider",
+    description: "Connects to OpenAI, Anthropic, Gemini, Ollama, and 130+ providers through LiteLLM. Switching models is a single config change.",
+    accent: "#06b6d4",
+  },
+  {
+    icon: "🔌",
+    title: "Multi-Channel",
+    description: "Runs as a TUI, Web UI, or voice interface. Also connects to Telegram, Discord, Slack, LINE, and WhatsApp — all sharing the same memory.",
+    accent: "#ec4899",
+  },
+]
+---
+
+<section id="features" class="py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Under the Hood</h2>
+      <p class="text-[var(--color-text-dim)] text-lg max-w-xl mx-auto">The systems that make the agent loop reliable.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {features.map((f) => (
+        <div class="group p-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)] hover:border-[color:var(--accent)] transition-all duration-300 hover:-translate-y-0.5"
+             style={`--accent: ${f.accent}`}>
+          <div class="text-3xl mb-4">{f.icon}</div>
+          <h3 class="text-lg font-semibold mb-2">{f.title}</h3>
+          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">{f.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

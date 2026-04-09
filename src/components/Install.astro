@@ -1,0 +1,69 @@
+---
+---
+
+<section id="install" class="py-24 px-6 border-t border-[var(--color-border)]">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Install</h2>
+    <p class="text-[var(--color-text-dim)] text-lg mb-10">Works with any LLM provider. Set one API key and run.</p>
+
+    <!-- Install command -->
+    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-terminal)] p-5 mb-8 text-left">
+      <div class="font-mono text-sm space-y-3">
+        <div class="text-[var(--color-text-dim)]"># Install</div>
+        <div><span class="text-[var(--color-accent)]">$</span> curl -LsSf https://raw.githubusercontent.com/dybala-21/rune/main/install.sh | sh</div>
+        <div class="mt-4 text-[var(--color-text-dim)]"># Set any provider key</div>
+        <div><span class="text-[var(--color-accent)]">$</span> rune env set OPENAI_API_KEY sk-...</div>
+        <div class="mt-4 text-[var(--color-text-dim)]"># Run</div>
+        <div><span class="text-[var(--color-accent)]">$</span> rune</div>
+      </div>
+    </div>
+
+    <!-- Provider examples -->
+    <div class="grid sm:grid-cols-3 gap-3 mb-10">
+      <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 font-mono text-xs text-left">
+        <div class="text-[var(--color-text-dim)] mb-1">Anthropic</div>
+        <div class="text-[var(--color-accent)]">rune --model claude-sonnet-4-6</div>
+      </div>
+      <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 font-mono text-xs text-left">
+        <div class="text-[var(--color-text-dim)] mb-1">OpenAI</div>
+        <div class="text-[var(--color-blue)]">rune --model gpt-4o</div>
+      </div>
+      <div class="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)] p-4 font-mono text-xs text-left">
+        <div class="text-[var(--color-text-dim)] mb-1">Ollama (local)</div>
+        <div class="text-[var(--color-purple)]">rune --model gemma4:26b</div>
+      </div>
+    </div>
+
+    <!-- Modes -->
+    <div class="grid sm:grid-cols-2 gap-3 text-left">
+      <div class="flex items-center gap-3 px-4 py-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+        <span class="text-lg">⌨️</span>
+        <div>
+          <div class="font-mono text-sm">rune</div>
+          <div class="text-xs text-[var(--color-text-dim)]">Interactive TUI</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+        <span class="text-lg">🌐</span>
+        <div>
+          <div class="font-mono text-sm">rune web</div>
+          <div class="text-xs text-[var(--color-text-dim)]">Web UI + MCP management</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+        <span class="text-lg">🎤</span>
+        <div>
+          <div class="font-mono text-sm">rune voice</div>
+          <div class="text-xs text-[var(--color-text-dim)]">Voice mode (STT/TTS)</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+        <span class="text-lg">⚡</span>
+        <div>
+          <div class="font-mono text-sm">rune --message "..."</div>
+          <div class="text-xs text-[var(--color-text-dim)]">One-shot mode</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

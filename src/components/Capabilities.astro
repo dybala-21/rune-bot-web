@@ -1,0 +1,31 @@
+---
+const tools = [
+  { icon: "📄", name: "Files", desc: "Read, write, edit, delete, list, search" },
+  { icon: "⚡", name: "Execution", desc: "Shell commands, service management" },
+  { icon: "🌐", name: "Web", desc: "Search, fetch, extract data" },
+  { icon: "🔬", name: "Code Intel", desc: "Project map, definitions, references, impact analysis" },
+  { icon: "🧠", name: "Memory", desc: "Multi-source search: facts, episodes, vectors" },
+  { icon: "🔌", name: "MCP", desc: "stdio, SSE, HTTP transports" },
+]
+---
+
+<section class="py-24 px-6 border-t border-[var(--color-border)]">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Tools</h2>
+      <p class="text-[var(--color-text-dim)] text-lg">What the agent has access to.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+      {tools.map((t) => (
+        <div class="flex items-start gap-3 p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-card)]">
+          <span class="text-xl mt-0.5">{t.icon}</span>
+          <div>
+            <div class="font-semibold text-sm">{t.name}</div>
+            <div class="text-xs text-[var(--color-text-dim)] mt-0.5">{t.desc}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
